@@ -9,6 +9,8 @@ import VueRouter from 'vue-router/vite'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // 使用相對路徑，部署到 GitHub Pages 子路徑 /pomodoro/ 時才找得到檔案
+  base: './',
   plugins: [
     VueRouter({ dts: false }),
     Vue({
