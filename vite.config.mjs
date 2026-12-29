@@ -3,7 +3,6 @@ import Vue from '@vitejs/plugin-vue'
 import Fonts from 'unplugin-fonts/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { VitePluginRadar } from 'vite-plugin-radar'
 import Vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import VueRouter from 'vue-router/vite'
 
@@ -80,12 +79,6 @@ export default defineConfig({
         start_url: './',
         // 應用程式範圍
         scope: './',
-      },
-    }),
-    VitePluginRadar({
-      // Google Analytics tag injection
-      analytics: {
-        id: 'G-E4H0RS4Q5T',
       },
     }),
   ],
