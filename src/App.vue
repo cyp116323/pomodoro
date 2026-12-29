@@ -10,7 +10,8 @@
       </v-container>
     </v-app-bar>
 
-    <v-main>
+    <!-- 首頁使用深紅色底色 -->
+    <v-main :class="{ 'bg-red-darken-4': route.path === '/' }">
       <!-- Component 代表目前應該顯示的頁面元件 -->
       <router-view v-slot="{ Component }">
         <!--
@@ -36,6 +37,10 @@
 </template>
 
 <script setup>
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+
 const links = [
   { icon: 'mdi-home', to: '/', text: '首頁' },
   { icon: 'mdi-format-list-checkbox', to: '/list', text: '事項' },
