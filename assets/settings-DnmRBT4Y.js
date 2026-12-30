@@ -1,0 +1,1 @@
+import{Vt as e,ht as t,w as n}from"./index-BS5MmpmC.js";var r=new URL(`alarm-BgEXsNyQ.mp3`,import.meta.url).href,i=new URL(`yay-BvpvSbeL.mp3`,import.meta.url).href,a=[{id:1,name:`鬧鐘`,file:r},{id:2,name:`Yay`,file:i}],o=n(`settings`,()=>{let n=e(1);return{selectedAlarmId:n,selectedAlarm:t(()=>a.find(e=>e.id===n.value))}},{persist:{key:`pomodoro-settings`}});export{a as n,o as t};
