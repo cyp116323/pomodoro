@@ -46,6 +46,15 @@
           @click="finish"
         ></v-btn>
       </v-col>
+
+      <!-- 像素番茄，隨倒數進度從發芽長到成熟 -->
+      <v-col class="d-flex justify-center" cols="12">
+        <pixel-tomato
+          :active="status === STATUS.COUNTING"
+          :is-break="time.isBreakTime"
+          :progress="progress"
+        ></pixel-tomato>
+      </v-col>
     </v-row>
   </v-container>
 </template>
@@ -54,6 +63,7 @@
 import { useWebNotification } from '@vueuse/core'
 import { computed, onUnmounted, ref } from 'vue'
 import DigitNumber from '@/components/DigitNumber.vue'
+import PixelTomato from '@/components/PixelTomato.vue'
 import { useListStore } from '@/stores/list'
 import { useSettingsStore } from '@/stores/settings'
 import { useTimeStore } from '@/stores/time'
@@ -81,6 +91,9 @@ const timeLeftText = computed(() => {
   const s = (time.timeLeft % 60).toString().padStart(2, '0')
   return m + ':' + s
 })
+
+// 倒數進度，0 = 剛開始，1 = 結束
+const progress = computed(() => 1 - time.timeLeft / time.totalTime)
 
 const { show } = useWebNotification({
   title: '事項完成',

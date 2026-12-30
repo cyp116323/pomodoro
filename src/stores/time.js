@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 export const useTimeStore = defineStore(
   'time',
@@ -18,8 +18,11 @@ export const useTimeStore = defineStore(
       timeLeft.value = Math.max(0, Math.ceil((endTime - Date.now()) / 1000))
     }
 
+    // 目前階段 (工作或休息) 的總秒數
+    const totalTime = computed(() => (isBreakTime.value ? TIME_BREAK : TIME))
+
     const resetTimeLeft = () => {
-      timeLeft.value = isBreakTime.value ? TIME_BREAK : TIME
+      timeLeft.value = totalTime.value
     }
 
     const toggleBreak = () => {
@@ -29,6 +32,7 @@ export const useTimeStore = defineStore(
     return {
       timeLeft,
       isBreakTime,
+      totalTime,
       updateTimeLeft,
       resetTimeLeft,
       toggleBreak,
