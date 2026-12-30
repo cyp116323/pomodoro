@@ -1,8 +1,11 @@
 <template>
   <v-app>
-    <v-app-bar color="primary">
+    <v-app-bar color="#2E4A3A">
       <v-container class="d-flex align-center">
-        <v-app-bar-title>番茄鐘</v-app-bar-title>
+        <v-app-bar-title>
+          <img alt="" class="tomato-icon" :src="tomatoIcon" />
+          <span class="ms-2">番茄鐘</span>
+        </v-app-bar-title>
 
         <v-btn v-for="link in links" :key="link.to" :prepend-icon="link.icon" :to="link.to">
           {{ link.text }}
@@ -38,6 +41,7 @@
 
 <script setup>
 import { useRoute } from 'vue-router'
+import tomatoIcon from '@/assets/tomato.svg'
 
 const route = useRoute()
 
@@ -47,3 +51,11 @@ const links = [
   { icon: 'mdi-cog', to: '/settings', text: '設定' },
 ]
 </script>
+
+<style scoped>
+.tomato-icon {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+}
+</style>
